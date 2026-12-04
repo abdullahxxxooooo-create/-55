@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12412.261 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KENOVA.Web", "src\KENOVA.Web\KENOVA.Web.csproj", "{9C0D23F8-9F31-4E16-ABF3-2E9A9D09F731}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9C0D23F8-9F31-4E16-ABF3-2E9A9D09F731}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C0D23F8-9F31-4E16-ABF3-2E9A9D09F731}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C0D23F8-9F31-4E16-ABF3-2E9A9D09F731}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C0D23F8-9F31-4E16-ABF3-2E9A9D09F731}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FB7AFAC3-E151-4615-A82B-1C2DC27DDA9B}
+	EndGlobalSection
+EndGlobal
