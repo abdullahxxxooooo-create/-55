@@ -1,0 +1,2 @@
+wwwroot\css\site.css
+C:\Users\Pc\OneDrive\Desktop\KENOVA_Project_SecurityFix (2)\KENOVA\src\KENOVA.Web\wwwroot\css\site.css
