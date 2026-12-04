@@ -1,0 +1,5 @@
+@model IEnumerable<SupportTicket>
+@{ ViewData["Title"] = "الدعم الفني"; }
+<div class="d-flex justify-content-between mb-4"><h2>الدعم الفني</h2>@if(!User.IsInRole("Admin")){<a asp-action="Create" class="btn btn-gold">رسالة جديدة</a>}</div>
+@foreach(var t in Model){<a class="ticket-row" asp-action="Details" asp-route-id="@t.Id"><strong>@t.Subject</strong><span>@(User.IsInRole("Admin") ? t.User?.DisplayName : "") · @t.Status</span></a>}
+@if(!Model.Any()){<div class="empty-state">لا توجد محادثات حتى الآن.</div>}

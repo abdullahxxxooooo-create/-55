@@ -1,0 +1,8 @@
+@{ ViewData["Title"] = "لوحة المدير"; }
+<span class="eyebrow">KENOVA CONTROL CENTER</span><h2 class="fw-bold mb-4">لوحة تحكم المدير</h2>
+<div class="row g-3 mb-4">
+@foreach(var item in new[]{("إجمالي المستخدمين", ViewBag.Users),("الطلاب",ViewBag.Students),("المعلمون",ViewBag.Teachers),("الكورسات",ViewBag.Courses),("كورسات تنتظر الموافقة",ViewBag.PendingCourses),("طلبات دفع معلقة",ViewBag.PendingPayments)}) {
+<div class="col-6 col-lg-4"><div class="stat-card"><span>@item.Item1</span><strong>@item.Item2</strong></div></div>
+}
+</div>
+<div class="d-flex gap-2 flex-wrap"><a class="btn btn-navy" asp-action="Courses">مراجعة الكورسات</a><a class="btn btn-gold" asp-action="Payments">مراجعة المدفوعات</a><a class="btn btn-outline-navy" asp-controller="Support" asp-action="Index">الدعم الفني</a></div>

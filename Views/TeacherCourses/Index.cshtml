@@ -1,0 +1,6 @@
+@model IEnumerable<Course>
+@{ ViewData["Title"] = "إدارة كورساتي"; }
+<div class="d-flex justify-content-between align-items-center mb-4"><div><span class="eyebrow">مساحة المعلم</span><h2>كورساتي</h2></div><a class="btn btn-gold" asp-action="Create">+ إضافة كورس</a></div>
+<div class="table-responsive surface"><table class="table align-middle mb-0"><thead><tr><th>الكورس</th><th>السعر</th><th>الحالة</th><th></th></tr></thead><tbody>
+@foreach(var c in Model){<tr><td>@c.Title</td><td>@c.Price ج.م</td><td>@c.Status</td><td class="text-nowrap"><a asp-action="Edit" asp-route-id="@c.Id">تعديل</a> <form asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline"><button class="btn btn-link text-danger" onclick="return confirm('حذف الكورس؟')">حذف</button></form></td></tr>}
+</tbody></table></div>

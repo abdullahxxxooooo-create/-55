@@ -1,0 +1,10 @@
+@model PaymentVm
+@{ ViewData["Title"] = "الاشتراك في الكورس"; var course = (Course)ViewBag.Course; }
+<div class="form-panel"><span class="eyebrow">خطوة واحدة تفصلك عن التعلم</span><h2>@course.Title</h2><h4 class="gold-text mb-4">@course.Price ج.م</h4>
+<p>حوّل المبلغ باستخدام إحدى الطريقتين ثم ارفع صورة إثبات الدفع.</p>
+<div class="alert alert-light border">Vodafone Cash: <strong>@ViewBag.Vodafone</strong><br/>InstaPay: <strong>@ViewBag.InstaPay</strong></div>
+<form method="post" enctype="multipart/form-data"><input type="hidden" asp-for="CourseId"/><div asp-validation-summary="All" class="text-danger"></div>
+<label class="form-label">طريقة الدفع</label><select asp-for="Method" class="form-select mb-3"><option value="VodafoneCash">فودافون كاش</option><option value="InstaPay">إنستا باي</option></select>
+<label class="form-label">رقم الهاتف الذي تم الدفع منه</label><input asp-for="SenderPhone" class="form-control mb-3" required/>
+<label class="form-label">صورة إثبات الدفع</label><input type="file" name="proof" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-4" required/>
+<button class="btn btn-gold">إرسال للمراجعة</button></form></div>

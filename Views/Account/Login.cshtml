@@ -1,0 +1,10 @@
+@model LoginVm
+@{ ViewData["Title"] = "تسجيل الدخول"; }
+<div class="auth-wrap"><div class="auth-card"><span class="eyebrow">مرحبًا بعودتك</span><h2 class="fw-bold mb-4">تسجيل الدخول</h2>
+<form method="post">
+ <div asp-validation-summary="All" class="text-danger small"></div>
+ <label class="form-label">البريد الإلكتروني</label><input asp-for="Email" class="form-control mb-3" />
+ <label class="form-label">كلمة المرور</label><input asp-for="Password" class="form-control mb-3" />
+ <div class="form-check mb-4"><input asp-for="RememberMe" class="form-check-input" /><label asp-for="RememberMe" class="form-check-label">تذكرني</label></div>
+ <button class="btn btn-gold w-100 btn-lg">دخول</button>
+</form></div></div>

@@ -1,0 +1,6 @@
+@model IEnumerable<Enrollment>
+@{ ViewData["Title"] = "كورساتي"; }
+<h2 class="mb-4">كورساتي</h2><div class="row g-3">
+@foreach(var e in Model){<div class="col-md-6"><div class="surface p-3"><h5>@e.Course?.Title</h5><span class="text-secondary">تاريخ الاشتراك: @e.EnrolledAtUtc.ToLocalTime().ToString("dd/MM/yyyy")</span></div></div>}
+</div>
+@if(!Model.Any()){<div class="empty-state">لم تشترك في أي كورس حتى الآن.</div>}

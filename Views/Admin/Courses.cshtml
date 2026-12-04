@@ -1,0 +1,4 @@
+@model IEnumerable<Course>
+@{ ViewData["Title"] = "مراجعة الكورسات"; }
+<h2 class="mb-4">مراجعة الكورسات</h2>
+@foreach(var c in Model){<div class="surface p-3 mb-3"><div class="d-flex justify-content-between flex-wrap"><div><h5>@c.Title</h5><p>@c.Description</p><small>المعلم: @c.Teacher?.DisplayName · الحالة: @c.Status</small></div><div class="d-flex gap-2 align-items-center"><form asp-action="ReviewCourse" method="post"><input type="hidden" name="id" value="@c.Id"/><input type="hidden" name="decision" value="approve"/><button class="btn btn-success btn-sm">موافقة</button></form><form asp-action="ReviewCourse" method="post"><input type="hidden" name="id" value="@c.Id"/><input type="hidden" name="decision" value="reject"/><button class="btn btn-outline-danger btn-sm">رفض</button></form></div></div></div>}

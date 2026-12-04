@@ -1,0 +1,7 @@
+@model SupportTicket
+@{ ViewData["Title"] = "محادثة الدعم"; }
+<h2>@Model.Subject</h2>
+<div class="surface p-3 my-3">
+@foreach(var m in Model.Messages.OrderBy(m=>m.SentAtUtc)){<div class="message @(m.IsFromAdmin ? "admin-message" : "")"><small>@(m.IsFromAdmin ? "دعم KENOVA" : "الطالب / المعلم") · @m.SentAtUtc.ToLocalTime()</small><p class="mb-0">@m.Body</p></div>}
+</div>
+<form asp-action="Reply" method="post"><input type="hidden" name="id" value="@Model.Id"/><textarea name="body" class="form-control mb-2" rows="3" placeholder="اكتب رسالتك..." required></textarea><button class="btn btn-gold">إرسال الرد</button></form>

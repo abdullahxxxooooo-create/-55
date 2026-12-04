@@ -1,0 +1,23 @@
+@model IEnumerable<Course>
+@{ ViewData["Title"] = "الرئيسية"; }
+<section class="hero rounded-4 p-4 p-lg-5 mb-5">
+ <div class="row align-items-center g-4">
+  <div class="col-lg-7">
+   <span class="eyebrow">KENOVA · منصة تعليمية</span>
+   <h1 class="display-5 fw-bold mt-3">ابدأ تعلّم مهارة جديدة<br><span>وابنِ مستقبلك.</span></h1>
+   <p class="lead mt-3">مساحة واحدة تجمع الكورسات والمعرفة والمهارات العملية، لتتعلم بالوتيرة التي تناسبك.</p>
+   <a href="#courses" class="btn btn-gold btn-lg mt-2">اكتشف الكورسات</a>
+  </div>
+  <div class="col-lg-5"><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-mark">K</div><div class="floating-card">LEARN <b>✦</b> GROW</div></div></div>
+ </div>
+</section>
+<div class="d-flex justify-content-between align-items-end mb-3" id="courses"><div><span class="eyebrow">ابدأ رحلتك</span><h2 class="fw-bold">أحدث الكورسات</h2></div></div>
+<div class="row g-4">
+@foreach (var course in Model) {
+ <div class="col-md-6 col-lg-4"><article class="course-card h-100">
+  <div class="course-cover"><span>@(string.IsNullOrWhiteSpace(course.Category) ? "KENOVA COURSE" : course.Category)</span><b>✦</b></div>
+  <div class="p-3"><h5 class="fw-bold">@course.Title</h5><p class="text-secondary small">@course.Description</p><div class="d-flex justify-content-between align-items-center"><span class="fw-bold gold-text">@course.Price.ToString("0.##") ج.م</span><a class="btn btn-outline-navy btn-sm" asp-controller="Student" asp-action="Checkout" asp-route-courseId="@course.Id">اشترك الآن</a></div></div>
+ </article></div>
+}
+@if (!Model.Any()) { <div class="col-12"><div class="empty-state">سيتم عرض الكورسات المعتمدة هنا قريبًا.</div></div> }
+</div>

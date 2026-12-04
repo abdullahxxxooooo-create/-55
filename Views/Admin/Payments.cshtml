@@ -1,0 +1,5 @@
+@model IEnumerable<PaymentRequest>
+@{ ViewData["Title"] = "طلبات الدفع"; }
+<h2 class="mb-4">طلبات الدفع</h2>
+@foreach(var p in Model){<div class="surface p-3 mb-3"><h5>@p.Course?.Title</h5><p>الطالب: @p.Student?.DisplayName · الطريقة: @p.Method · رقم الدفع: @p.SenderPhone · الحالة: @p.Status</p><a asp-action="PaymentProof" asp-route-id="@p.Id" target="_blank" rel="noopener">عرض إثبات الدفع (للمدير فقط)</a>
+@if(p.Status == PaymentStatus.Pending){<div class="d-flex gap-2 mt-3"><form asp-action="ReviewPayment" method="post"><input type="hidden" name="id" value="@p.Id"/><input type="hidden" name="decision" value="approve"/><button class="btn btn-success btn-sm">قبول وتفعيل الاشتراك</button></form><form asp-action="ReviewPayment" method="post"><input type="hidden" name="id" value="@p.Id"/><input type="hidden" name="decision" value="reject"/><button class="btn btn-outline-danger btn-sm">رفض</button></form></div>}</div>}
